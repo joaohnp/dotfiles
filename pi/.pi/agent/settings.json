@@ -1,0 +1,25 @@
+{
+  "theme": "dark",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.5",
+  "defaultProjectTrust": "always",
+  "modelThinkingLevels": {
+    "openai-codex/gpt-5.6-sol": "high",
+    "openai-codex/gpt-5.6-luna": "max",
+    "openai-codex/gpt-5.6-terra": "high"
+  },
+  "tuiMode": "fullscreen",
+  "packages": [
+    "npm:pi-mcp-adapter@2.29.0",
+    "npm:pi-web-access@0.25.0",
+    "npm:pi-subagents@0.58.0",
+    "npm:@narumitw/pi-plan-mode@0.55.3",
+    "git:github.com/michaelmjhhhh/pi-atelier@5ca4cfcc7b23f25ff19f140636431bd1f0dad82f"
+  ],
+  "enabledModels": [
+    "openai-codex/gpt-5.6-sol",
+    "openai-codex/gpt-5.6-luna",
+    "openai-codex/gpt-5.6-terra",
+    "openai-codex/gpt-6-astra"
+  ]
+}

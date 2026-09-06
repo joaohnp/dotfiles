@@ -1,0 +1,19 @@
+{
+  "defaultPlanTools": [
+    "bash",
+    "find",
+    "grep",
+    "ls",
+    "powershell",
+    "read",
+    "fetch_content",
+    "get_search_content",
+    "mcp",
+    "source_check",
+    "subagent",
+    "subagent_supervisor",
+    "subagent_wait",
+    "web_search"
+  ], 
+  "safeSubcommands": {"gh": ["issue list", "issue view"]}
+}

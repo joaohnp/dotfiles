@@ -1,0 +1,18 @@
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo
+
+# Pi secrets, history, caches, and generated package installations
+pi/.pi/agent/auth.json
+pi/.pi/agent/trust.json
+pi/.pi/agent/models-store.json
+pi/.pi/agent/run-history.jsonl
+pi/.pi/agent/pi-debug.log
+pi/.pi/agent/sessions/
+pi/.pi/agent/missions/
+pi/.pi/agent/npm/
+pi/.pi/agent/git/
+
+# Never retain a nested Neovim repository
+nvim/.config/nvim/.git/

@@ -1,0 +1,87 @@
+# This is the configuration file for Ghostty.
+#
+# This template file has been automatically created at the following
+# path since Ghostty couldn't find any existing config files on your system:
+#
+#   /home/joaohnp/.config/ghostty/config
+#
+# The template does not set any default options, since Ghostty ships
+# with sensible defaults for all options. Users should only need to set
+# options that they want to change from the default.
+#
+# Run ghostty +show-config --default --docs to view a list of
+# all available config options and their default values.
+#
+# Additionally, each config option is also explained in detail
+# on Ghostty's website, at https://ghostty.org/docs/config.
+
+# Config syntax crash course
+# ==========================
+# # The config file consists of simple key-value pairs,
+# # separated by equals signs.
+# font-family = Iosevka
+# window-padding-x = 2
+#
+# # Spacing around the equals sign does not matter.
+# # All of these are identical:
+# key=value
+# key= value
+# key =value
+# key = value
+#
+# # Any line beginning with a # is a comment. It's not possible to put
+# # a comment after a config option, since it would be interpreted as a
+# # part of the value. For example, this will have a value of "#123abc":
+# background = #123abc
+#
+# # Empty values are used to reset config keys to default.
+# key =
+#
+# # Some config options have unique syntaxes for their value,
+# # which is explained in the docs for that config option.
+# # Just for example:
+# resize-overlay-duration = 4s 200ms
+title="Ghostty terminal"
+font-family="MonoLisa Variable"
+font-size=14
+font-feature=-liga
+font-thicken=true
+font-size = 16
+theme = Dracula+
+cursor-style = block
+adjust-cell-height = 35%
+background = #000000
+background-opacity = 0.7
+window-padding-balance = true
+shell-integration = zsh
+# Keybindings
+keybind = ctrl+d>r=reload_config
+keybind = ctrl+w=close_surface
+keybind = ctrl+d>n=new_window
+
+# Tabs
+keybind = ctrl+t=new_tab
+keybind = ctrl+d>shift+l=next_tab
+keybind = ctrl+d>shift+h=previous_tab
+keybind = ctrl+d>comma=move_tab:-1
+keybind = ctrl+d>period=move_tab:1
+
+# Quick Tab Switch
+keybind = ctrl+1=goto_tab:1
+keybind = ctrl+2=goto_tab:2
+keybind = ctrl+3=goto_tab:3
+
+# Splits
+keybind = ctrl+r=new_split:right
+keybind = ctrl+d>ctrl+h=new_split:down
+keybind = ctrl+d>z=toggle_split_zoom
+
+# Window settings
+window-decoration = true
+window-inherit-working-directory = true
+window-theme = dark
+window-save-state = always
+#window-width = 1024
+#window-height = 50
+# Change the green color (ANSI color 2)
+palette = 2=#00b080
