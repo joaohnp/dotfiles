@@ -21,10 +21,10 @@ Pi credentials, sessions, trust decisions, caches, and downloaded packages are i
 
 ## Linux setup
 
-Install Git, GNU Stow, Neovim, Ghostty, Node.js, and Pi. Pi is currently pinned to version 0.84.4:
+Install Git, GNU Stow, Neovim, Ghostty, Node.js, and Pi. Pi is currently pinned to version 0.85.0:
 
 ```sh
-npm install --global --ignore-scripts @earendil-works/pi-coding-agent@0.84.4
+npm install --global --ignore-scripts @earendil-works/pi-coding-agent@0.85.0
 ```
 
 Clone this repository anywhere, then run Stow from its root:
