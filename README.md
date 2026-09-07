@@ -46,12 +46,22 @@ Install the `MonoLisa Variable` font used by Ghostty, or change `font-family` in
 
 ## Hyprland (CachyOS)
 
-`hyprland/.config/hypr/` contains `hyprland.conf`, its sourced files under `config/`, and `hyprpaper.conf`. Review these before deploying on another machine:
+`hyprland/.config/hypr/hyprland.lua` is the active entry point, using the native Lua API introduced in Hyprland 0.55 and validated against 0.56.2. Modules live under `lua/`: environment, monitors, colors, appearance/layouts, animations, input/gestures, rules, binds, and autostart. The old `hyprland.conf` and `config/*.conf` remain untouched as a legacy reference; Lua does not load them.
 
-- **Monitors:** `config/monitor.conf` currently selects `DP-1` at `1920x1080@165`, position `0x0`, scale `1`. Adjust for the target display; `hyprctl monitors` lists connected outputs in a running Hyprland session.
-- **Wallpapers:** `hyprpaper.conf` references `/home/joaohnp/Documents/wallpaper.jpg`, which is not included in this repo. Update both wallpaper paths. `config/autostart.conf` also starts `swaybg` with a CachyOS wallpaper under `/usr/share/wallpapers/`; choose one wallpaper service and an available image.
-- **Keyboard:** `config/input.conf` uses the US international layout (`us` / `intl`). Adjust it for your keyboard.
-- **Applications and services:** review `config/defaults.conf`, `config/keybinds.conf`, `config/autostart.conf`, and `hyprland.conf`. They reference installed tools and CachyOS-specific paths, including Waybar, rofi, swaylock-fancy, fcitx5, and the KDE polkit agent. fcitx5 is currently started in both `hyprland.conf` and `config/autostart.conf`.
+- **Monitors:** `lua/monitors.lua` configures `DP-1` at `1920x1080@165`, position `0x0`, scale `1`. Unmatched outputs use automatic configuration. Adjust for your display; `hyprctl monitors` lists connected outputs.
+- **Wallpapers:** `lua/autostart.lua` starts only hyprpaper. Its separate `hyprpaper.conf` uses the current `wallpaper { ... }` syntax with `~/Documents/wallpaper.jpg`, an empty monitor (fallback) and `cover` fit. The image is not included in this repo. No swaybg startup or wallpaper systemd service is configured by this package.
+- **Keyboard:** `lua/input.lua` preserves US international (`us` / `intl`), focus behavior, sensitivity, and gestures.
+- **Applications:** `lua/binds.lua` preserves Ghostty, Nautilus, Wofi, Obsidian, Zen, Telegram, screenshots, media controls, and workspaces 1–10. `SUPER+Tab` intentionally retains both original actions (next group window, then next workspace).
+- **Startup:** `lua/autostart.lua` runs only on `hyprland.start`, with a single fcitx5 launch. The configured 300-second idle lock requires `swayidle` and `swaylock`. No packages are installed by this config.
+
+Validate the configuration from the `hyprland/` directory:
+
+```sh
+lua tests/config-test.lua
+Hyprland --verify-config --config "$PWD/.config/hypr/hyprland.lua"
+hyprctl reload
+hyprctl configerrors
+```
 
 Stow only links these files: it does not install Hyprland, supporting applications, fonts, or wallpapers, and it does not configure a login session. Companion configurations such as Waybar and rofi are not included in this package. Hyprland syntax can also vary between versions.
 
