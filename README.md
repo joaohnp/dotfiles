@@ -1,6 +1,6 @@
 # Dotfiles
 
-nvim, pi, ghostty (btw), Hyprland, keyboard, and other configs managed with [GNU Stow](https://www.gnu.org/software/stow/).
+nvim, pi, ghostty (btw), hyprland, keyboard, and other configs managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ai readme below
 
