@@ -5,7 +5,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment")
     hl.exec_cmd("command -v dbus-update-activation-environment >/dev/null 2>&1 && dbus-update-activation-environment --systemd HYPRCURSOR_SIZE XCURSOR_SIZE QT_CURSOR_SIZE")
     hl.exec_cmd("waybar")
-    hl.exec_cmd("fcitx5 -d") -- One instance, rather than the duplicate legacy startup.
     hl.exec_cmd("mako")
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd([=[bash -c 'fifo="/tmp/$HYPRLAND_INSTANCE_SIGNATURE.wob"; { test -p "$fifo" || mkfifo "$fifo"; } && tail -f "$fifo" | wob']=])

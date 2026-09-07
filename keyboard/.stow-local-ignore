@@ -1,0 +1,2 @@
+# Regression tests are not part of the deployed configuration.
+^/tests($|/)

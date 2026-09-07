@@ -2,7 +2,7 @@
 -- Run from the hyprland Stow package: lua tests/config-test.lua
 local root = arg[1] or ".config/hypr"
 package.path = root .. "/?.lua;" .. package.path
-local binds, options, gestures, animations, windows, layers, workspaces, startup = {}, {}, {}, {}, {}, {}, {}, {}
+local binds, options, gestures, animations, windows, layers, workspaces, startup, environment = {}, {}, {}, {}, {}, {}, {}, {}, {}
 local submap, exec_count = "", 0
 local function namespace(prefix)
     return setmetatable({}, { __index = function(_, key)
@@ -20,7 +20,7 @@ end
 hl = {
     dsp = d,
     config = flatten,
-    env = function() end,
+    env = function(name, value) environment[name] = value end,
     monitor = function(s) assert(s.output == "DP-1" and s.mode == "1920x1080@165") end,
     curve = function(name, s) assert(name == "overshot" and s.points[2][2] == 1.1) end,
     animation = function(s) animations[s.leaf] = s end,
@@ -93,6 +93,7 @@ assert(find("SUPER + equal").action.args == "")
 assert(find("SUPER + F1").action.args == "scratchpad")
 assert(find("SUPER + ALT + SHIFT + F1").action.args.follow == false)
 assert(options["input.kb_layout"] == "us" and options["input.kb_variant"] == "intl")
+assert(environment["GTK_IM_MODULE"] == "simple", "GTK must use its daemonless Compose implementation")
 assert(options["render.direct_scanout"] == 1 and options["dwindle.pseudotile"] == nil)
 assert(animations.windowsIn.speed == 4 and animations.workspacesOut.style == "slidefade 80%")
 find("SUPER + G").action()
