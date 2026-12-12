@@ -1,7 +1,7 @@
 {
   "theme": "dark",
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.5",
+  "defaultProvider": "claude-code",
+  "defaultModel": "claude-opus-5-5",
   "defaultProjectTrust": "always",
   "modelThinkingLevels": {
     "openai-codex/gpt-5.6-sol": "high",
@@ -10,17 +10,27 @@
   },
   "tuiMode": "fullscreen",
   "packages": [
-    "npm:pi-mcp-adapter@2.29.0",
     "npm:pi-web-access@0.25.0",
     "npm:pi-subagents@0.58.0",
-    "npm:@narumitw/pi-plan-mode@0.55.3",
-    "git:github.com/michaelmjhhhh/pi-atelier@5ca4cfcc7b23f25ff19f140636431bd1f0dad82f"
+    "git:github.com/michaelmjhhhh/pi-atelier@5ca4cfcc7b23f25ff19f140636431bd1f0dad82f",
+    "npm:pi-mcp-adapter@7.0.1",
+    "https://github.com/earendil-works/pi-claude-code"
   ],
   "enabledModels": [
-    "openai-codex/gpt-5.6-sol",
-    "openai-codex/gpt-5.6-luna",
-    "openai-codex/gpt-5.6-terra",
-    "openai-codex/gpt-6-astra"
+    "claude-code/claude-opus-5-5",
+    "claude-code/claude-fable-5-2"
   ],
-  "lastChangelogVersion": "0.85.0"
+  "lastChangelogVersion": "1.10.0",
+  "defaultThinkingLevel": "xhigh",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access@0.25.0\",\"scope\":\"user\"}": "0.25.0",
+    "{\"source\":\"npm:pi-subagents@0.58.0\",\"scope\":\"user\"}": "0.58.0",
+    "{\"source\":\"git:github.com/michaelmjhhhh/pi-atelier@5ca4cfcc7b23f25ff19f140636431bd1f0dad82f\",\"scope\":\"user\"}": "0.8.2",
+    "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1"
+  },
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "hideThinkingBlock": true,
+  "radiusIntroShown": true
 }
